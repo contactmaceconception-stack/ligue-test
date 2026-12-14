@@ -4,28 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Préinscription Ligue Test des Hauts de France</title>
-<meta name="claude:search" content="Page de préinscription à la Ligue Test des Hauts de France du jeu de football mobile Duel des Crampons. Le visiteur donne son prénom, son e-mail, crée ou rejoint une équipe et indique son téléphone. Fond vert nuit de stade, titres jaunes, formulaire en carte sombre.">
+<meta name="claude:search" content="Page de préinscription à la Ligue Test des Hauts de France du jeu de football mobile Duel des Crampons. Le visiteur donne son prénom, son e-mail, crée ou rejoint une équipe et indique son téléphone. Grande photo de but en haut, capture du jeu dans un téléphone, cartes illustrées Ligue 4 à Ligue 1, coupe nationale et coupes d'Europe, formulaire en carte sombre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b2216;--deep:#06150d;--card:#0f2c1d;--line:#1f4a33;--ink:#eef5ef;--mute:#a9c3b0;--gold:#f7c81e;--red:#ff6b5a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
-header{background:radial-gradient(120% 80% at 50% 0%,#2d6a3f 0%,var(--bg) 55%,var(--deep) 100%);padding:48px 16px 28px;text-align:center;position:relative;overflow:hidden}
-header svg{display:block;margin:0 auto 18px;width:min(320px,80%);height:auto}
-h1{font:400 clamp(34px,8vw,52px)/1.05 Anton,Impact,sans-serif;margin:0 0 10px;color:var(--gold);text-transform:uppercase}
-.sub{color:var(--mute);margin:0 auto;max-width:34em}
-main{max-width:620px;margin:0 auto;padding:8px 16px 48px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 24px}
+.hero{position:relative;min-height:min(92vh,760px);display:flex;flex-direction:column;justify-content:flex-end;padding:28px 18px 34px;text-align:center;background:#06150d url(img/hero.webp) center 30%/cover no-repeat;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,21,13,.35) 0%,rgba(6,21,13,.15) 35%,rgba(6,21,13,.85) 72%,#06150d 100%)}
+.hero>*{position:relative}
+.brand{position:absolute;top:18px;left:0;right:0;font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.12em;color:#fff;text-transform:uppercase;text-shadow:0 2px 10px #000}
+.tag{display:inline-block;margin:0 auto 12px;background:rgba(247,200,30,.15);border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:4px 14px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+h1{font:400 clamp(38px,9vw,64px)/1.02 Anton,Impact,sans-serif;margin:0 0 12px;color:var(--gold);text-transform:uppercase;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.sub{color:#dfeee2;margin:0 auto;max-width:32em;font-size:17px}
+.cta{display:inline-block;margin:20px auto 0;background:var(--gold);color:#1a1400;text-decoration:none;font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;padding:16px 28px;border-radius:12px;box-shadow:0 8px 30px rgba(247,200,30,.35)}
+main{max-width:640px;margin:0 auto;padding:8px 16px 48px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 30px}
 .facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
 .facts b{display:block;font:400 28px/1.1 Anton,Impact,sans-serif;color:var(--gold)}
 .facts span{font-size:13px;color:var(--mute)}
-form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-h2{font:400 26px/1.1 Anton,Impact,sans-serif;margin:0 0 14px;text-transform:uppercase}
+h2{font:400 28px/1.1 Anton,Impact,sans-serif;margin:0 0 14px;text-transform:uppercase}
+section{margin:0 0 34px}
+.game{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:18px;align-items:center}
+.phone{border:6px solid #0d0f0e;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 2px #2a3b31;background:#000}
+.phone img{display:block;width:100%;height:auto}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps b{display:block;color:var(--gold);font:400 20px/1.15 Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:2px}
+.steps span{color:var(--mute);font-size:14px}
+.cards{display:grid;gap:12px}
+.card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:150px;display:flex;align-items:flex-end;background:#0a1a10 center/cover no-repeat}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,21,13,0) 20%,rgba(6,21,13,.92) 100%)}
+.card div{position:relative;padding:14px}
+.card b{display:block;font:400 22px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+.card span{color:#d2e3d6;font-size:14px}
+.cups{display:flex;justify-content:center;gap:18px;margin:6px 0 0}
+.cups img{width:64px;height:64px}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;scroll-margin-top:12px}
 label{display:block;font-weight:500;margin:14px 0 6px}
 input[type=text],input[type=email],textarea{width:100%;font:16px Roboto,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}
 textarea{min-height:80px;resize:vertical}
-input:focus,textarea:focus,button:focus-visible,.opt:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+input:focus,textarea:focus,button:focus-visible,.cta:focus-visible,.opt:focus-within{outline:3px solid var(--gold);outline-offset:2px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 .opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--deep);cursor:pointer;margin:0;font-weight:400}
 .opt:has(input:checked){border-color:var(--gold);background:#1b3a22}
@@ -37,25 +57,19 @@ button[disabled]{opacity:.6;cursor:wait}
 #msg.err{color:var(--red)}
 .done{text-align:center;padding:28px 12px}
 .done h2{color:var(--gold)}
-footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;max-width:620px;margin:0 auto}
-@media(prefers-reduced-motion:no-preference){button{transition:transform .1s}button:active{transform:scale(.98)}}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;max-width:640px;margin:0 auto}
+@media(max-width:480px){.game{grid-template-columns:1fr}.phone{max-width:230px;margin:0 auto}}
+@media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}.card{min-height:200px}}
+@media(prefers-reduced-motion:no-preference){button,.cta{transition:transform .1s}button:active,.cta:active{transform:scale(.98)}}
 </style>
 </head>
 <body>
-<header>
-<svg viewBox="0 0 320 150" aria-hidden="true">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8f52"/><stop offset="1" stop-color="#17432a"/></linearGradient></defs>
-<path d="M40 150 L110 70 H210 L280 150Z" fill="url(#g)"/>
-<path d="M75 150 L125 70 M245 150 L195 70 M110 150 L140 70 M210 150 L180 70" stroke="#2f7a45" stroke-width="10"/>
-<path d="M60 128 H260 M92 92 H228" stroke="#e8f3ea" stroke-width="2" opacity=".7"/>
-<rect x="140" y="58" width="40" height="14" fill="none" stroke="#e8f3ea" stroke-width="2"/>
-<g fill="#fff6c8"><circle cx="30" cy="18" r="6"/><circle cx="46" cy="18" r="6"/><circle cx="30" cy="34" r="6"/><circle cx="46" cy="34" r="6"/><circle cx="274" cy="18" r="6"/><circle cx="290" cy="18" r="6"/><circle cx="274" cy="34" r="6"/><circle cx="290" cy="34" r="6"/></g>
-<path d="M38 42 V140 M282 42 V140" stroke="#90a596" stroke-width="3"/>
-<path d="M38 40 L120 120 L60 120Z M282 40 L200 120 L260 120Z" fill="#fff6c8" opacity=".08"/>
-<circle cx="160" cy="112" r="11" fill="#fff"/><path d="M160 104 l6 4 -2 7 h-8 l-2 -7z" fill="#13241a"/>
-</svg>
+<header class="hero">
+<div class="brand">Duel des Crampons</div>
+<span class="tag">Préinscriptions ouvertes</span>
 <h1>Ligue Test des Hauts de France</h1>
-<p class="sub">La toute première ligue en ligne de Duel des Crampons. Coup d'envoi le mercredi 30 décembre à 20 h 30.</p>
+<p class="sub">La toute première ligue en ligne de Duel des Crampons : un vrai championnat, de vrais coéquipiers, un match chaque soir. Coup d'envoi le mercredi 30 décembre à 20 h 30.</p>
+<a class="cta" href="#f">Je me préinscris</a>
 </header>
 <main>
 <div class="facts">
@@ -63,6 +77,26 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;ma
 <div><b>18</b><span>journées aller-retour</span></div>
 <div><b>17/01</b><span>finale des play-offs</span></div>
 </div>
+<section>
+<h2>Un match chaque soir, en équipe</h2>
+<div class="game">
+<div class="phone"><img src="img/ecran-accueil.webp" alt="Écran d'accueil du jeu : le prochain match, le compte à rebours et le bouton Préparer le match" width="720" height="1560" loading="lazy"></div>
+<ol class="steps">
+<li><b>Prépare</b><span>Avant le match, tire tes cartes et mise ton énergie pour prendre de l'avance sur ta ligne.</span></li>
+<li><b>Joue le live</b><span>À 20 h 30, le match se joue en direct, duel après duel, avec le tchat de l'équipe et les consignes du capitaine.</span></li>
+<li><b>Fais grandir ton club</b><span>Compo, rôles, droits TV, sponsors, coffres et missions : chaque soir compte.</span></li>
+</ol>
+</div>
+</section>
+<section>
+<h2>Et après la Ligue Test ?</h2>
+<div class="cards">
+<div class="card" style="background-image:url(img/banchamp.webp)"><div><b>De la Ligue 4 à la Ligue 1</b><span>Montées, descentes et barrages, saison après saison.</span></div></div>
+<div class="card" style="background-image:url(img/bancoupe.webp)"><div><b>La coupe nationale</b><span>Le petit poucet contre les gros, tirage au sort en direct.</span></div></div>
+<div class="card" style="background-image:url(img/baneur.webp)"><div><b>Les coupes d'Europe</b><span>Jusqu'à la Coupe des Champions.</span></div></div>
+</div>
+<div class="cups"><img src="img/carte1.webp" alt="" width="64" height="64" loading="lazy"><img src="img/carte3.webp" alt="" width="64" height="64" loading="lazy"></div>
+</section>
 <form id="f" novalidate>
 <h2>Je me préinscris</h2>
 <label for="prenom">Prénom</label>
