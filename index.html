@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Préinscription Ligue Test des Hauts de France</title>
+<meta name="claude:search" content="Page de préinscription à la Ligue Test des Hauts de France du jeu de football mobile Duel des Crampons. Le visiteur donne son prénom, son e-mail, crée ou rejoint une équipe et indique son téléphone. Fond vert nuit de stade, titres jaunes, formulaire en carte sombre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2216;--deep:#06150d;--card:#0f2c1d;--line:#1f4a33;--ink:#eef5ef;--mute:#a9c3b0;--gold:#f7c81e;--red:#ff6b5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+header{background:radial-gradient(120% 80% at 50% 0%,#2d6a3f 0%,var(--bg) 55%,var(--deep) 100%);padding:48px 16px 28px;text-align:center;position:relative;overflow:hidden}
+header svg{display:block;margin:0 auto 18px;width:min(320px,80%);height:auto}
+h1{font:400 clamp(34px,8vw,52px)/1.05 Anton,Impact,sans-serif;margin:0 0 10px;color:var(--gold);text-transform:uppercase}
+.sub{color:var(--mute);margin:0 auto;max-width:34em}
+main{max-width:620px;margin:0 auto;padding:8px 16px 48px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 24px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.facts b{display:block;font:400 28px/1.1 Anton,Impact,sans-serif;color:var(--gold)}
+.facts span{font-size:13px;color:var(--mute)}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+h2{font:400 26px/1.1 Anton,Impact,sans-serif;margin:0 0 14px;text-transform:uppercase}
+label{display:block;font-weight:500;margin:14px 0 6px}
+input[type=text],input[type=email],textarea{width:100%;font:16px Roboto,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,.opt:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--deep);cursor:pointer;margin:0;font-weight:400}
+.opt:has(input:checked){border-color:var(--gold);background:#1b3a22}
+.opt input{accent-color:var(--gold);width:18px;height:18px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+button{margin-top:20px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--gold);color:#1a1400;font:400 22px Anton,Impact,sans-serif;text-transform:uppercase;cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}
+#msg{margin-top:14px;font-weight:500;min-height:1.5em}
+#msg.err{color:var(--red)}
+.done{text-align:center;padding:28px 12px}
+.done h2{color:var(--gold)}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;max-width:620px;margin:0 auto}
+@media(prefers-reduced-motion:no-preference){button{transition:transform .1s}button:active{transform:scale(.98)}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 320 150" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8f52"/><stop offset="1" stop-color="#17432a"/></linearGradient></defs>
+<path d="M40 150 L110 70 H210 L280 150Z" fill="url(#g)"/>
+<path d="M75 150 L125 70 M245 150 L195 70 M110 150 L140 70 M210 150 L180 70" stroke="#2f7a45" stroke-width="10"/>
+<path d="M60 128 H260 M92 92 H228" stroke="#e8f3ea" stroke-width="2" opacity=".7"/>
+<rect x="140" y="58" width="40" height="14" fill="none" stroke="#e8f3ea" stroke-width="2"/>
+<g fill="#fff6c8"><circle cx="30" cy="18" r="6"/><circle cx="46" cy="18" r="6"/><circle cx="30" cy="34" r="6"/><circle cx="46" cy="34" r="6"/><circle cx="274" cy="18" r="6"/><circle cx="290" cy="18" r="6"/><circle cx="274" cy="34" r="6"/><circle cx="290" cy="34" r="6"/></g>
+<path d="M38 42 V140 M282 42 V140" stroke="#90a596" stroke-width="3"/>
+<path d="M38 40 L120 120 L60 120Z M282 40 L200 120 L260 120Z" fill="#fff6c8" opacity=".08"/>
+<circle cx="160" cy="112" r="11" fill="#fff"/><path d="M160 104 l6 4 -2 7 h-8 l-2 -7z" fill="#13241a"/>
+</svg>
+<h1>Ligue Test des Hauts de France</h1>
+<p class="sub">La toute première ligue en ligne de Duel des Crampons. Coup d'envoi le mercredi 30 décembre à 21 h.</p>
+</header>
+<main>
+<div class="facts">
+<div><b>10</b><span>clubs</span></div>
+<div><b>18</b><span>journées aller-retour</span></div>
+<div><b>17/01</b><span>finale des play-offs</span></div>
+</div>
+<form id="f" novalidate>
+<h2>Je me préinscris</h2>
+<label for="prenom">Prénom</label>
+<input id="prenom" name="prenom" type="text" maxlength="40" autocomplete="given-name" required>
+<label for="email">E-mail</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<p class="hint">Il servira à te connecter au jeu. Pas de publicité, promis.</p>
+<label>Mon équipe</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="choix" value="cree" checked> Je crée une équipe</label>
+<label class="opt"><input type="radio" name="choix" value="rejoint"> Je rejoins une équipe</label>
+</div>
+<label for="equipe" id="lq">Nom de ma nouvelle équipe</label>
+<input id="equipe" name="equipe" type="text" maxlength="30" placeholder="TEAM Famille, TEAM Gabriel…">
+<p class="hint">Le capitaine pourra le changer ensuite.</p>
+<label>Mon téléphone</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="tel" value="android" checked> Android</label>
+<label class="opt"><input type="radio" name="tel" value="iphone"> iPhone</label>
+<label class="opt"><input type="radio" name="tel" value="autre"> Autre</label>
+</div>
+<p class="hint" id="ih" hidden>Le jeu sort d'abord sur Android. On te trouvera une solution d'ici le 29.</p>
+<label for="mot">Un mot pour Mathieu (facultatif)</label>
+<textarea id="mot" name="mot" maxlength="450"></textarea>
+<button id="go" type="submit">Je rentre sur le terrain</button>
+<p id="msg" role="status" aria-live="polite"></p>
+</form>
+</main>
+<footer>Préinscriptions ouvertes jusqu'au samedi 26 décembre à 20 h. Le jeu à installer et le code de ton club arrivent le dimanche 27. Tes données servent uniquement à organiser ce test et sont supprimées sur simple demande à Mathieu.</footer>
+<script>
+{
+const URL_='https://sxfamawfemxxepgidsou.supabase.co/rest/v1/preinscriptions';
+const KEY='sb_publishable_Hzl45EQuyD9fdTVgtXm9tg_HK1YbZAA';
+const f=document.getElementById('f'),msg=document.getElementById('msg'),go=document.getElementById('go');
+const lq=document.getElementById('lq'),eq=document.getElementById('equipe'),ih=document.getElementById('ih');
+const say=(t,e)=>{msg.textContent=t;msg.className=e?'err':''};
+f.addEventListener('change',()=>{
+  const c=f.choix.value;
+  lq.textContent=c==='cree'?'Nom de ma nouvelle équipe':'Nom de l\'équipe que je rejoins';
+  eq.placeholder=c==='cree'?'TEAM Famille, TEAM Gabriel…':'Le nom donné par ton capitaine';
+  ih.hidden=f.tel.value!=='iphone';
+});
+f.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const prenom=f.prenom.value.trim(),email=f.email.value.trim(),equipe=eq.value.trim();
+  if(!prenom)return say('Indique ton prénom.',1);
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return say('Cet e-mail ne semble pas valide.',1);
+  if(!equipe)return say(f.choix.value==='cree'?'Donne un nom à ton équipe.':'Indique l\'équipe que tu rejoins.',1);
+  const mot=f.mot.value.trim();
+  const body={prenom,email,nom_equipe:equipe,telephone:f.tel.value,
+    message:(f.choix.value==='cree'?'[crée] ':'[rejoint] ')+mot};
+  go.disabled=true;say('Envoi…');
+  try{
+    const r=await fetch(URL_,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});
+    if(r.status===201){
+      f.innerHTML='';const d=document.createElement('div');d.className='done';
+      const h=document.createElement('h2');h.textContent='Bienvenue, '+prenom+' !';
+      const p=document.createElement('p');p.textContent='Ta préinscription est enregistrée'+(f.choix?'':'')+'. Le jeu et le code de ton club arrivent le dimanche 27 décembre. D\'ici là, recrute tes coéquipiers : envoie-leur cette page.';
+      d.append(h,p);f.append(d);return;
+    }
+    if(r.status===409){say('Tu es déjà préinscrit avec cet e-mail.',1)}
+    else say('L\'envoi n\'a pas marché ('+r.status+'). Réessaie dans un instant.',1);
+  }catch(e){say('Impossible de joindre le serveur. Vérifie ta connexion et réessaie.',1)}
+  go.disabled=false;
+});
+}
+</script>
+</body>
+</html>
