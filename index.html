@@ -37,6 +37,8 @@ button[disabled]{opacity:.6;cursor:wait}
 #msg.err{color:var(--red)}
 .done{text-align:center;padding:28px 12px}
 .done h2{color:var(--gold)}
+.dl{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0 0 24px;border:2px solid var(--gold);border-radius:12px;color:var(--gold);font-weight:700;text-decoration:none}
+.dl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;max-width:620px;margin:0 auto}
 @media(prefers-reduced-motion:no-preference){button{transition:transform .1s}button:active{transform:scale(.98)}}
 </style>
@@ -63,6 +65,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;ma
 <div><b>18</b><span>journées aller-retour</span></div>
 <div><b>17/01</b><span>finale des play-offs</span></div>
 </div>
+<a class="dl" href="duel-des-crampons.apk">Télécharger l'appli (Android)</a>
 <form id="f" novalidate>
 <h2>Je me préinscris</h2>
 <label for="prenom">Prénom</label>
@@ -91,7 +94,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;ma
 <p id="msg" role="status" aria-live="polite"></p>
 </form>
 </main>
-<footer>Préinscriptions ouvertes jusqu'au samedi 26 décembre à 20 h. Le jeu à installer et le code de ton club arrivent le dimanche 27. Tes données servent uniquement à organiser ce test et sont supprimées sur simple demande à Mathieu.</footer>
+<footer>Préinscriptions ouvertes jusqu'au samedi 26 décembre à 20 h. L'appli peut déjà s'installer sur Android ; le code de ton club arrive le dimanche 27. Tes données servent uniquement à organiser ce test et sont supprimées sur simple demande à Mathieu.</footer>
 <script>
 {
 const URL_='https://sxfamawfemxxepgidsou.supabase.co/rest/v1/preinscriptions';
@@ -120,8 +123,9 @@ f.addEventListener('submit',async ev=>{
     if(r.status===201){
       f.innerHTML='';const d=document.createElement('div');d.className='done';
       const h=document.createElement('h2');h.textContent='Bienvenue, '+prenom+' !';
-      const p=document.createElement('p');p.textContent='Ta préinscription est enregistrée'+(f.choix?'':'')+'. Le jeu et le code de ton club arrivent le dimanche 27 décembre. D\'ici là, recrute tes coéquipiers : envoie-leur cette page.';
-      d.append(h,p);f.append(d);return;
+      const p=document.createElement('p');p.textContent='Ta préinscription est enregistrée'+(f.choix?'':'')+'. Tu peux déjà installer l'appli et découvrir le jeu ; le code de ton club arrive le dimanche 27 décembre. D\'ici là, recrute tes coéquipiers : envoie-leur cette page.';
+      const a=document.createElement('a');a.className='dl';a.href='duel-des-crampons.apk';a.textContent='Télécharger l\'appli (Android)';a.style.marginTop='16px';
+      d.append(h,p,a);f.append(d);return;
     }
     if(r.status===409){say('Tu es déjà préinscrit avec cet e-mail.',1)}
     else say('L\'envoi n\'a pas marché ('+r.status+'). Réessaie dans un instant.',1);
