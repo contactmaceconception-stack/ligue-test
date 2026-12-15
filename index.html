@@ -118,6 +118,11 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;ma
 <label class="opt"><input type="radio" name="tel" value="iphone"> iPhone</label>
 <label class="opt"><input type="radio" name="tel" value="autre"> Autre</label>
 </div>
+<div id="gq">
+<label for="gmail">Adresse du compte Google de ce téléphone</label>
+<input id="gmail" name="gmail" type="email" maxlength="120" autocomplete="off" placeholder="prenom.nom@gmail.com">
+<p class="hint">C'est elle qui te permettra d'installer le jeu depuis le Play Store. Pour la trouver : ouvre le Play Store et touche ta photo en haut à droite. Souvent une adresse Gmail, mais pas forcément.</p>
+</div>
 <p class="hint" id="ih" hidden>Le jeu sort d'abord sur Android. On te trouvera une solution d'ici le 29.</p>
 <label for="mot">Un mot pour Mathieu (facultatif)</label>
 <textarea id="mot" name="mot" maxlength="450"></textarea>
@@ -132,12 +137,17 @@ const URL_='https://sxfamawfemxxepgidsou.supabase.co/rest/v1/preinscriptions';
 const KEY='sb_publishable_Hzl45EQuyD9fdTVgtXm9tg_HK1YbZAA';
 const f=document.getElementById('f'),msg=document.getElementById('msg'),go=document.getElementById('go');
 const lq=document.getElementById('lq'),eq=document.getElementById('equipe'),ih=document.getElementById('ih');
+const gq=document.getElementById('gq'),gm=document.getElementById('gmail');let gmTouche=false;
+gm.addEventListener('input',()=>{gmTouche=true});
+const remplirGm=()=>{const e=f.email.value.trim();if(!gmTouche&&/@(gmail|googlemail)\.com$/i.test(e))gm.value=e;};
+f.email.addEventListener('input',remplirGm);
 const say=(t,e)=>{msg.textContent=t;msg.className=e?'err':''};
 f.addEventListener('change',()=>{
   const c=f.choix.value;
   lq.textContent=c==='cree'?'Nom de ma nouvelle équipe':'Nom de l\'équipe que je rejoins';
   eq.placeholder=c==='cree'?'TEAM Famille, TEAM Gabriel…':'Le nom donné par ton capitaine';
   ih.hidden=f.tel.value!=='iphone';
+  gq.hidden=f.tel.value!=='android';
 });
 f.addEventListener('submit',async ev=>{
   ev.preventDefault();
@@ -145,8 +155,10 @@ f.addEventListener('submit',async ev=>{
   if(!prenom)return say('Indique ton prénom.',1);
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return say('Cet e-mail ne semble pas valide.',1);
   if(!equipe)return say(f.choix.value==='cree'?'Donne un nom à ton équipe.':'Indique l\'équipe que tu rejoins.',1);
+  const g=f.tel.value==='android'?gm.value.trim():'';
+  if(f.tel.value==='android'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g))return say('Indique l\'adresse du compte Google de ton téléphone (Play Store, touche ta photo en haut à droite).',1);
   const mot=f.mot.value.trim();
-  const body={prenom,email,nom_equipe:equipe,telephone:f.tel.value,
+  const body={prenom,email,nom_equipe:equipe,telephone:f.tel.value,compte_google:g||null,
     message:(f.choix.value==='cree'?'[crée] ':'[rejoint] ')+mot};
   go.disabled=true;say('Envoi…');
   try{
