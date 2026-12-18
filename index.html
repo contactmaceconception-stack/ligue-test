@@ -46,6 +46,7 @@ label{display:block;font-weight:500;margin:14px 0 6px}
 input[type=text],input[type=email],textarea{width:100%;font:16px Roboto,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}
 textarea{min-height:80px;resize:vertical}
 input:focus,textarea:focus,button:focus-visible,.cta:focus-visible,.opt:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.eqs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.eqs p{width:100%;margin:0;font-size:14px;color:var(--mute)}.eqs button.eqb{width:auto;margin:0;text-transform:none;letter-spacing:0;font:500 15px/1.2 Roboto,Arial,sans-serif;box-shadow:none;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--deep);color:inherit;cursor:pointer}.eqs button.eqb[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#1b1500;font-weight:700}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 .opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--deep);cursor:pointer;margin:0;font-weight:400}
 .opt:has(input:checked){border-color:var(--gold);background:#1b3a22}
@@ -111,7 +112,8 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;ma
 </div>
 <label for="equipe" id="lq">Nom de ma nouvelle équipe</label>
 <input id="equipe" name="equipe" type="text" maxlength="30" placeholder="TEAM Famille, TEAM Gabriel…">
-<p class="hint">Le capitaine pourra le changer ensuite.</p>
+<div id="eqs" class="eqs" hidden></div>
+<p class="hint" id="eqh">Le capitaine pourra le changer ensuite.</p>
 <label>Mon téléphone</label>
 <div class="opts">
 <label class="opt"><input type="radio" name="tel" value="android" checked> Android</label>
@@ -123,14 +125,14 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;ma
 <input id="gmail" name="gmail" type="email" maxlength="120" autocomplete="off" placeholder="prenom.nom@gmail.com">
 <p class="hint">C'est elle qui te permettra d'installer le jeu depuis le Play Store. Pour la trouver : ouvre le Play Store et touche ta photo en haut à droite. Souvent une adresse Gmail, mais pas forcément.</p>
 </div>
-<p class="hint" id="ih" hidden>Le jeu sort d'abord sur Android. On te trouvera une solution d'ici le 29.</p>
+<p class="hint" id="ih" hidden>Sur iPhone, tu joueras depuis Safari : le lien arrive aussi le samedi 26 décembre.</p>
 <label for="mot">Un mot pour Mathieu (facultatif)</label>
 <textarea id="mot" name="mot" maxlength="450"></textarea>
 <button id="go" type="submit">Je rentre sur le terrain</button>
 <p id="msg" role="status" aria-live="polite"></p>
 </form>
 </main>
-<footer>Préinscriptions ouvertes jusqu'au samedi 26 décembre à 20 h. Le jeu à installer et le code de ton club arrivent le dimanche 27. Tes données servent uniquement à organiser ce test et sont supprimées sur simple demande à Mathieu.</footer>
+<footer>Préinscriptions ouvertes jusqu'au samedi 26 décembre à 20 h. Le jeu à installer et le code de ton club arrivent le samedi 26 décembre. Tes données servent uniquement à organiser ce test et sont supprimées sur simple demande à Mathieu.</footer>
 <script>
 {
 const URL_='https://sxfamawfemxxepgidsou.supabase.co/rest/v1/preinscriptions';
@@ -147,8 +149,34 @@ f.addEventListener('change',()=>{
   lq.textContent=c==='cree'?'Nom de ma nouvelle équipe':'Nom de l\'équipe que je rejoins';
   eq.placeholder=c==='cree'?'TEAM Famille, TEAM Gabriel…':'Le nom donné par ton capitaine';
   ih.hidden=f.tel.value!=='iphone';
+  majEq();
   gq.hidden=f.tel.value!=='android';
 });
+const eqs=document.getElementById('eqs'),eqh=document.getElementById('eqh');let equipes=[];
+const norm=t=>t.trim().replace(/\s+/g,' ').toLowerCase();
+function majEq(){
+  const c=f.choix.value,v=norm(eq.value);
+  eqs.textContent='';
+  if(c==='rejoint'){
+    eqs.hidden=false;
+    const p=document.createElement('p');
+    p.textContent=equipes.length?'Équipes déjà créées, touche la tienne :':'Aucune équipe créée pour l\'instant : tape le nom donné par ton capitaine.';
+    eqs.append(p);
+    for(const e of equipes){const b=document.createElement('button');b.type='button';b.className='eqb';
+      b.textContent=e.nom+' · '+e.inscrits+(e.inscrits>1?' joueurs':' joueur');
+      b.setAttribute('aria-pressed',norm(e.nom)===v?'true':'false');
+      b.addEventListener('click',()=>{eq.value=e.nom;majEq()});eqs.append(b)}
+    eqh.textContent='Ton équipe n\'est pas dans la liste ? Tape son nom exact.';
+  }else{
+    const deja=equipes.find(e=>norm(e.nom)===v&&v);
+    eqs.hidden=!deja;
+    if(deja){const p=document.createElement('p');p.textContent='« '+deja.nom+' » existe déjà. Si c\'est la tienne, choisis plutôt « Je rejoins une équipe ».';eqs.append(p)}
+    eqh.textContent='Le capitaine pourra le changer ensuite.';
+  }
+}
+eq.addEventListener('input',majEq);
+fetch('https://sxfamawfemxxepgidsou.supabase.co/rest/v1/rpc/equipes_preinscription',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'})
+  .then(r=>r.ok?r.json():[]).then(d=>{equipes=Array.isArray(d)?d.filter(e=>e&&e.nom):[];majEq()}).catch(()=>{});
 f.addEventListener('submit',async ev=>{
   ev.preventDefault();
   const prenom=f.prenom.value.trim(),email=f.email.value.trim(),equipe=eq.value.trim();
@@ -166,7 +194,7 @@ f.addEventListener('submit',async ev=>{
     if(r.status===201){
       f.innerHTML='';const d=document.createElement('div');d.className='done';
       const h=document.createElement('h2');h.textContent='Bienvenue, '+prenom+' !';
-      const p=document.createElement('p');p.textContent='Ta préinscription est enregistrée'+(f.choix?'':'')+'. Le jeu et le code de ton club arrivent le dimanche 27 décembre. D\'ici là, recrute tes coéquipiers : envoie-leur cette page.';
+      const p=document.createElement('p');p.textContent='Ta préinscription est enregistrée'+(f.choix?'':'')+'. Le jeu et le code de ton club arrivent le samedi 26 décembre. D\'ici là, recrute tes coéquipiers : envoie-leur cette page.';
       d.append(h,p);f.append(d);return;
     }
     if(r.status===409){say('Tu es déjà préinscrit avec cet e-mail.',1)}
