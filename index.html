@@ -19,6 +19,13 @@ body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 Roboto,syst
 h1{font:400 clamp(38px,9vw,64px)/1.02 Anton,Impact,sans-serif;margin:0 0 12px;color:var(--gold);text-transform:uppercase;text-shadow:0 4px 24px rgba(0,0,0,.6)}
 .sub{color:#dfeee2;margin:0 auto;max-width:32em;font-size:17px}
 .cta{display:inline-block;margin:20px auto 0;background:var(--gold);color:#1a1400;text-decoration:none;font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;padding:16px 28px;border-radius:12px;box-shadow:0 8px 30px rgba(247,200,30,.35)}
+.cd{margin:20px auto 0;max-width:420px}
+.cd p{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.cd ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cd li{background:rgba(6,21,13,.78);border:1px solid var(--line);border-radius:12px;padding:10px 4px 8px}
+.cd b{display:block;font:400 clamp(30px,8vw,40px)/1 Anton,Impact,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;color:var(--mute)}
+.cd .go{font:400 26px/1.1 Anton,Impact,sans-serif;color:var(--gold);text-transform:uppercase;margin:0}
 main{max-width:640px;margin:0 auto;padding:8px 16px 48px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 30px}
 .facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
@@ -70,6 +77,10 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;ma
 <span class="tag">Préinscriptions ouvertes</span>
 <h1>Ligue Test des Hauts de France</h1>
 <p class="sub">La toute première ligue en ligne de Duel des Crampons : un vrai championnat, de vrais coéquipiers, un match chaque soir. Coup d'envoi le mercredi 30 décembre à 20 h 30.</p>
+<div class="cd" id="cd" role="timer" aria-label="Compte à rebours avant le match d'ouverture">
+<p>Match d'ouverture : mardi 29 décembre, 20&nbsp;h&nbsp;30</p>
+<ol><li><b id="cdj">–</b><span>jours</span></li><li><b id="cdh">–</b><span>heures</span></li><li><b id="cdm">–</b><span>minutes</span></li><li><b id="cds">–</b><span>secondes</span></li></ol>
+</div>
 <a class="cta" href="#f">Je me préinscris</a>
 </header>
 <main>
@@ -202,6 +213,21 @@ f.addEventListener('submit',async ev=>{
   }catch(e){say('Impossible de joindre le serveur. Vérifie ta connexion et réessaie.',1)}
   go.disabled=false;
 });
+}
+</script>
+<script>
+{
+// Match d'ouverture (amical) : mardi 29/12/2026 à 20 h 30, heure de Paris (UTC+1)
+const FIN=Date.parse('2026-12-29T20:30:00+01:00');
+const cd=document.getElementById('cd'),el=['cdj','cdh','cdm','cds'].map(i=>document.getElementById(i));
+let t;
+function maj(){
+  let r=Math.max(0,Math.floor((FIN-Date.now())/1000));
+  if(r===0){clearInterval(t);cd.textContent='';const p=document.createElement('p');p.className='go';p.textContent='C\'est parti : la Ligue Test a commencé !';cd.append(p);return}
+  const v=[Math.floor(r/86400),Math.floor(r%86400/3600),Math.floor(r%3600/60),r%60];
+  v.forEach((n,i)=>{el[i].textContent=i?String(n).padStart(2,'0'):n});
+}
+maj();t=setInterval(maj,1000);
 }
 </script>
 </body>
