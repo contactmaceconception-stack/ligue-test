@@ -38,6 +38,9 @@ body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 #ddcPush .dpn{background:none;border:1px solid rgba(255,255,255,.3);color:#f1f6f0}
 #boot .ddcEntrer{display:block;margin:0 auto 10px;background:#facc15;color:#1a1300;border:0;border-radius:14px;padding:14px 26px;font:700 20px Barlow,system-ui,sans-serif;box-shadow:0 0 0 0 rgba(250,204,21,.6);animation:ddcPulse 1.6s infinite}
 @keyframes ddcPulse{70%{box-shadow:0 0 0 14px rgba(250,204,21,0)}100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}}
+/* iPhone : la barre d'onglets fixe disparaissait par moments pendant le défilement (calque non recomposé par Safari) → calque propre */
+#tabbar,.tabbar{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+header.top{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}
 </style>
 <script>
 // ===================== Duel des Crampons : version web (iPhone, navigateur) =====================
