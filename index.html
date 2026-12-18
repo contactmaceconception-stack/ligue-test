@@ -147,7 +147,7 @@ const say=(t,e)=>{msg.textContent=t;msg.className=e?'err':''};
 f.addEventListener('change',()=>{
   const c=f.choix.value;
   lq.textContent=c==='cree'?'Nom de ma nouvelle équipe':'Nom de l\'équipe que je rejoins';
-  eq.placeholder=c==='cree'?'TEAM Famille, TEAM Gabriel…':'Le nom donné par ton capitaine';
+  eq.placeholder=c==='cree'?'TEAM Famille, TEAM Gabriel…':'Touche ton équipe ci-dessous ou tape son nom';
   ih.hidden=f.tel.value!=='iphone';
   majEq();
   gq.hidden=f.tel.value!=='android';
