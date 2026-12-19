@@ -118,13 +118,13 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;ma
 <p class="hint">Il servira à te connecter au jeu. Pas de publicité, promis.</p>
 <label>Mon équipe</label>
 <div class="opts">
-<label class="opt"><input type="radio" name="choix" value="cree" checked> Je crée une équipe</label>
 <label class="opt"><input type="radio" name="choix" value="rejoint"> Je rejoins une équipe</label>
+<label class="opt"><input type="radio" name="choix" value="cree"> Je crée une équipe</label>
 </div>
-<label for="equipe" id="lq">Nom de ma nouvelle équipe</label>
-<input id="equipe" name="equipe" type="text" maxlength="30" placeholder="TEAM Famille, TEAM Gabriel…">
+<label for="equipe" id="lq" hidden>Nom de ma nouvelle équipe</label>
+<input id="equipe" name="equipe" type="text" maxlength="30" placeholder="TEAM Famille, TEAM Gabriel…" hidden>
 <div id="eqs" class="eqs" hidden></div>
-<p class="hint" id="eqh">Le capitaine pourra le changer ensuite.</p>
+<p class="hint" id="eqh">Choisis d'abord : tu rejoins l'équipe d'un ami, ou tu crées la tienne.</p>
 <label>Mon téléphone</label>
 <div class="opts">
 <label class="opt"><input type="radio" name="tel" value="android" checked> Android</label>
@@ -155,7 +155,8 @@ gm.addEventListener('input',()=>{gmTouche=true});
 const remplirGm=()=>{const e=f.email.value.trim();if(!gmTouche&&/@(gmail|googlemail)\.com$/i.test(e))gm.value=e;};
 f.email.addEventListener('input',remplirGm);
 const say=(t,e)=>{msg.textContent=t;msg.className=e?'err':''};
-f.addEventListener('change',()=>{
+f.addEventListener('change',ev=>{
+  if(ev.target===eq)return; // la liste est déjà à jour (input) : la refaire ici avalerait le clic sur une équipe
   const c=f.choix.value;
   lq.textContent=c==='cree'?'Nom de ma nouvelle équipe':'Nom de l\'équipe que je rejoins';
   eq.placeholder=c==='cree'?'TEAM Famille, TEAM Gabriel…':'Touche ton équipe ci-dessous ou tape son nom';
@@ -165,9 +166,22 @@ f.addEventListener('change',()=>{
 });
 const eqs=document.getElementById('eqs'),eqh=document.getElementById('eqh');let equipes=[];
 const norm=t=>t.trim().replace(/\s+/g,' ').toLowerCase();
+// nom « réduit » pour repérer une équipe proche : sans accents, sans TEAM/FC, sans espaces ni ponctuation
+const cle=t=>norm(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(team|equipe|fc|the)\b/g,'').replace(/[^a-z0-9]/g,'');
+const lev=(a,b)=>{const d=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const q=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=q}}return d[b.length]};
+function proche(v){
+  const k=cle(v);if(!k)return null;let best=null,bd=1e9;
+  for(const e of equipes){if(norm(e.nom)===norm(v))return null;const ke=cle(e.nom);if(!ke)continue;
+    const dd=ke===k?0:(k.length>=3&&ke.length>=3&&(ke.includes(k)||k.includes(ke)))?1:lev(k,ke);
+    if(dd<=Math.max(1,Math.floor(Math.min(k.length,ke.length)/4))&&dd<bd){bd=dd;best=e}}
+  return best;
+}
+let confirme='';
 function majEq(){
   const c=f.choix.value,v=norm(eq.value);
   eqs.textContent='';
+  const choisi=c==='cree'||c==='rejoint';lq.hidden=!choisi;eq.hidden=!choisi;
+  if(!choisi){eqs.hidden=true;return}
   if(c==='rejoint'){
     eqs.hidden=false;
     const p=document.createElement('p');
@@ -178,10 +192,15 @@ function majEq(){
       b.setAttribute('aria-pressed',norm(e.nom)===v?'true':'false');
       b.addEventListener('click',()=>{eq.value=e.nom;majEq()});eqs.append(b)}
     eqh.textContent='Ton équipe n\'est pas dans la liste ? Tape son nom exact.';
+    const pr=v&&!equipes.some(e=>norm(e.nom)===v)?proche(eq.value):null;
+    if(pr){const p=document.createElement('p');p.className='sug';p.textContent='Tu voulais dire « '+pr.nom+' » ? ';
+      const b=document.createElement('button');b.type='button';b.className='eqb';b.textContent='Oui, '+pr.nom;b.addEventListener('click',()=>{eq.value=pr.nom;majEq()});p.append(b);eqs.prepend(p)}
   }else{
-    const deja=equipes.find(e=>norm(e.nom)===v&&v);
+    const deja=equipes.find(e=>norm(e.nom)===v&&v)||(v?proche(eq.value):null);
     eqs.hidden=!deja;
-    if(deja){const p=document.createElement('p');p.textContent='« '+deja.nom+' » existe déjà. Si c\'est la tienne, choisis plutôt « Je rejoins une équipe ».';eqs.append(p)}
+    if(deja){const p=document.createElement('p');p.className='sug';p.textContent='« '+deja.nom+' » existe déjà. Si c\'est la tienne, ';
+      const b=document.createElement('button');b.type='button';b.className='eqb';b.textContent='je rejoins '+deja.nom;
+      b.addEventListener('click',()=>{f.choix.value='rejoint';eq.value=deja.nom;f.dispatchEvent(new Event('change'))});p.append(b);eqs.append(p)}
     eqh.textContent='Le capitaine pourra le changer ensuite.';
   }
 }
@@ -193,7 +212,14 @@ f.addEventListener('submit',async ev=>{
   const prenom=f.prenom.value.trim(),email=f.email.value.trim(),equipe=eq.value.trim();
   if(!prenom)return say('Indique ton prénom.',1);
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return say('Cet e-mail ne semble pas valide.',1);
+  if(f.choix.value!=='cree'&&f.choix.value!=='rejoint')return say('Dis-nous si tu rejoins une équipe ou si tu en crées une.',1);
   if(!equipe)return say(f.choix.value==='cree'?'Donne un nom à ton équipe.':'Indique l\'équipe que tu rejoins.',1);
+  if(f.choix.value==='rejoint'&&equipes.length&&!equipes.some(e=>norm(e.nom)===norm(equipe))&&confirme!==norm(equipe)){
+    confirme=norm(equipe);const pr=proche(equipe);
+    return say('« '+equipe+' » n\'est pas dans la liste des équipes'+(pr?' : tu voulais dire « '+pr.nom+' » ? Touche-la ci-dessus.':'.')+' Si le nom est bon (ton capitaine ne s\'est pas encore inscrit), touche à nouveau « Je rentre sur le terrain ».',1);
+  }
+  if(f.choix.value==='cree'&&confirme!==norm(equipe)){const pr=equipes.find(e=>norm(e.nom)===norm(equipe))||proche(equipe);
+    if(pr){confirme=norm(equipe);return say('L\'équipe « '+pr.nom+' » existe déjà. Si c\'est la tienne, choisis « Je rejoins une équipe ». Sinon, touche à nouveau pour créer « '+equipe+' ».',1)}}
   const g=f.tel.value==='android'?gm.value.trim():'';
   if(f.tel.value==='android'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g))return say('Indique l\'adresse du compte Google de ton téléphone (Play Store, touche ta photo en haut à droite).',1);
   const mot=f.mot.value.trim();
