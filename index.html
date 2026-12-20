@@ -69,6 +69,17 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;ma
 @media(max-width:480px){.game{grid-template-columns:1fr}.phone{max-width:230px;margin:0 auto}}
 @media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}.card{min-height:200px}}
 @media(prefers-reduced-motion:no-preference){button,.cta{transition:transform .1s}button:active,.cta:active{transform:scale(.98)}}
+.rej{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;scroll-margin-top:12px}
+body.rejoindre .rej{display:block}body.rejoindre #f{display:none}
+.rej ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:e}
+.rej li{counter-increment:e;position:relative;padding-left:44px}
+.rej li::before{content:counter(e);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#1a1400;font:400 20px/32px Anton,Impact,sans-serif;text-align:center}
+.rej li b{display:block;font:400 20px/1.15 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.rej p{margin:4px 0;color:var(--ink);font-size:15px}.rej small{color:var(--mute);font-size:13px;display:block;margin-top:4px}
+.btns{display:grid;gap:8px;margin:8px 0 2px}
+.btn2{display:block;text-align:center;text-decoration:none;font:700 16px/1.2 Roboto,Arial,sans-serif;padding:13px 12px;border-radius:10px;background:var(--gold);color:#1a1400}
+.btn2.ghost{background:var(--deep);color:var(--ink);border:1px solid var(--line)}
+.code{display:inline-block;font:700 15px monospace;letter-spacing:4px;background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 </style>
 </head>
 <body>
@@ -142,6 +153,19 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;ma
 <button id="go" type="submit">Je rentre sur le terrain</button>
 <p id="msg" role="status" aria-live="polite"></p>
 </form>
+<section class="rej" id="rej">
+<h2>Je rejoins le championnat</h2>
+<p id="rejIntro">La saison 1 de la Ligue Test est lancée et tu peux encore la rejoindre : un match chaque soir à 20&nbsp;h&nbsp;30, tu joues dès le soir où tu arrives.</p>
+<ol>
+<li><b>Installe le jeu</b>
+<p><strong>Android</strong> : rejoins d'abord le groupe des testeurs avec ton compte Google, puis installe le jeu sur le Play Store (même compte Google que ton téléphone).</p>
+<div class="btns"><a class="btn2" id="lGroupe" href="#" target="_blank" rel="noopener">1. Rejoindre le groupe des testeurs</a><a class="btn2" id="lPlay" href="https://play.google.com/apps/testing/fr.duelcrampons.app" target="_blank" rel="noopener">2. Installer depuis le Play Store</a></div>
+<p><strong>iPhone</strong> : ouvre le jeu dans Safari, puis Partager › « Sur l'écran d'accueil » : il s'installe comme une appli.</p>
+<div class="btns"><a class="btn2 ghost" href="jouer/">Jouer sur iPhone</a></div></li>
+<li><b>Connecte-toi</b><p>Avec ton adresse e-mail : tu reçois un code à 6 chiffres, puis tu choisis ton pseudo.</p></li>
+<li><b>Choisis ton club</b><p>Un ami t'a donné le code de son club (6 caractères, par exemple <span class="code">AB12CD</span>) ? Tape-le.</p><p>Pas de code ? Choisis un club dans la liste « Pas de code ? » : tu prends la place d'un joueur ordinateur et tu joues dès le prochain match.</p><small>Tu démarres avec 150 ⚡ d'énergie et ◆ 20, comme tout le monde au départ.</small></li>
+</ol>
+</section>
 </main>
 <footer>Préinscriptions ouvertes jusqu'au samedi 26 décembre à 20 h. Le jeu à installer et le code de ton club arrivent le samedi 26 décembre. Tes données servent uniquement à organiser ce test et sont supprimées sur simple demande à Mathieu.</footer>
 <script>
@@ -254,6 +278,23 @@ function maj(){
   v.forEach((n,i)=>{el[i].textContent=i?String(n).padStart(2,'0'):n});
 }
 maj();t=setInterval(maj,1000);
+}
+</script>
+<script>
+{
+// Bascule automatique : préinscriptions closes le sam 26/12 à 20 h (Paris) → la page propose de REJOINDRE le championnat.
+// Aperçu avant la date : ajouter ?apercu=rejoindre à l'adresse.
+const REJ=Date.parse('2026-12-26T20:00:00+01:00');
+const GROUPE=''; // lien du groupe Google « Testeurs Duel des Crampons » (à créer avec Mathieu avant le 24/12)
+const ap=/apercu=rejoindre/.test(location.search);
+if(ap||Date.now()>=REJ){
+  document.body.classList.add('rejoindre');
+  const tag=document.querySelector('.tag');if(tag)tag.textContent=Date.now()>=Date.parse('2026-12-29T20:30:00+01:00')?'Saison 1 en cours':'Inscriptions ouvertes';
+  const c=document.querySelector('.cta');if(c){c.href='#rej';c.textContent='Je rejoins le championnat'}
+  const g=document.getElementById('lGroupe');if(GROUPE)g.href=GROUPE;else{g.remove();document.getElementById('lPlay').textContent='Installer depuis le Play Store'}
+  if(Date.now()<Date.parse('2026-12-29T20:30:00+01:00'))document.getElementById('rejIntro').textContent='La saison 1 de la Ligue Test commence le mardi 29 décembre à 20 h 30 : installe le jeu dès maintenant pour rejoindre ton club, discuter dans le tchat et préparer le premier match.';
+  const ft=document.querySelector('footer');if(ft)ft.textContent='On peut rejoindre la Ligue Test à tout moment de la saison. Tes données servent uniquement à organiser ce test et sont supprimées sur simple demande.';
+}
 }
 </script>
 </body>
