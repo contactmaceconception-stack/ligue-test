@@ -285,7 +285,7 @@ maj();t=setInterval(maj,1000);
 // Bascule automatique : préinscriptions closes le sam 26/12 à 20 h (Paris) → la page propose de REJOINDRE le championnat.
 // Aperçu avant la date : ajouter ?apercu=rejoindre à l'adresse.
 const REJ=Date.parse('2026-12-26T20:00:00+01:00');
-const GROUPE=''; // lien du groupe Google « Testeurs Duel des Crampons » (à créer avec Mathieu avant le 24/12)
+const GROUPE='https://groups.google.com/g/testeurs-duel-des-crampons'; // lien du groupe Google « Testeurs Duel des Crampons » (à créer avec Mathieu avant le 24/12)
 const ap=/apercu=rejoindre/.test(location.search);
 if(ap||Date.now()>=REJ){
   document.body.classList.add('rejoindre');
