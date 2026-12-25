@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Installer Duel des Crampons · installation directe</title><link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700&display=swap">
+<style>:root{--bg:#0b2216;--deep:#06150d;--card:#12331f;--line:#2b5a40;--ink:#fff;--mute:#c3d8c9;--gold:#f7c81e;--ok:#c4eed0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:400 20px/1.42 Roboto,system-ui,sans-serif}
+main{max-width:480px;margin:0 auto}
+section{background:var(--bg);padding:30px 22px 36px;border-bottom:10px solid var(--deep)}
+.num{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--mute);font-weight:500;font-size:18px}
+.num b{width:50px;height:50px;border-radius:50%;background:var(--gold);color:#1a1400;font:400 28px/50px Anton,Impact,sans-serif;text-align:center;flex:none}
+h1,h2{font:400 34px/1.15 Anton,Impact,sans-serif;margin:0 0 12px;text-wrap:balance}
+h1{font-size:40px;color:var(--gold)}
+.t{margin:0 0 18px;font-size:21px}.t p{margin:0 0 14px}
+.t ol{margin:0;padding:0 0 0 30px}.t li,.une li{margin:0 0 10px}
+.btn{display:block;background:var(--gold);color:#1a1400;text-decoration:none;text-align:center;font-weight:700;font-size:22px;padding:17px 14px;border-radius:14px;margin:0 0 22px}
+.btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.ok{background:var(--ok);color:#0b2a17;border-radius:14px;padding:14px 16px;margin:20px 0 0;font-size:20px}
+.ok mark{background:#fff;color:#0b2a17;border-radius:6px;padding:1px 6px;font-weight:700}
+.une ul{padding:0 0 0 24px;margin:0 0 18px;font-size:21px}
+.une .ic{width:104px;height:104px;border-radius:24px;margin-bottom:18px}
+.une{padding-top:40px}
+.eq{margin:0 0 6px;font-weight:700;color:var(--mute)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.garde{display:flex;align-items:center;gap:16px;background:var(--gold);color:#1a1400;border-radius:16px;padding:16px;margin:0 0 20px}
+.garde>b{font:400 64px/1 Anton,Impact,sans-serif;flex:none}.garde p{margin:0}
+.aide{background:#3a1d12}.aide .num b{background:#ffb39c}.aide .num{color:#f3d3c6}
+.pause{display:flex;align-items:center;justify-content:center;gap:22px;padding:26px 0}
+.pause svg{width:130px}.pause circle,.pause path{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.pause b{font:400 54px/1 Anton,Impact,sans-serif}
+/* téléphone redessiné */
+.tel{background:#fff;color:#1f1f1f;border:7px solid #000;border-radius:28px;overflow:hidden;font-size:18px;line-height:1.35}
+.url{background:#eceff1;color:#444;text-align:center;font-size:16px;padding:9px}
+.ec{padding:20px 18px 24px}
+.tel h4{margin:0 0 16px;font-size:22px;font-weight:500;line-height:1.25}
+.tel small{display:block;color:#5c5f62;font-size:15px}
+.ctr{text-align:center}.tel .ic{width:70px;height:70px;border-radius:16px;flex:none}
+.plein,.vide{display:block;text-align:center;border-radius:30px;padding:13px 8px;font-weight:700;background:#0b57d0;color:#fff}
+.vide{background:#fff;color:#0b57d0;box-shadow:inset 0 0 0 1px #8a8d91;font-weight:500;align-self:start}
+.txt{display:inline-block;color:#0b57d0;font-weight:700;padding:6px 8px}
+.ici{display:block;position:relative;border:4px solid #d93a00;border-radius:34px;padding:4px;margin-bottom:46px}
+.ici>i{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%)}
+.ici>i,.jeu em{background:#d93a00;color:#fff;font:700 18px/1 Roboto,sans-serif;padding:9px 14px;border-radius:9px;white-space:nowrap}
+.ici>i::before,.jeu em::before{content:"";position:absolute;left:50%;bottom:100%;margin-left:-9px;border:9px solid transparent;border-bottom-color:#d93a00;border-top:0}
+.ici.b{border-radius:14px}
+.ici.g{display:inline-block;margin:0}
+.ici.g>i{top:50%;left:auto;right:calc(100% + 14px);transform:translateY(-50%)}
+.ici.g>i::before{left:100%;bottom:auto;top:50%;margin:-9px 0 0;border:9px solid transparent;border-left-color:#d93a00;border-right:0}
+.act{display:flex;justify-content:flex-end;align-items:flex-start;gap:12px;margin:0}.act>span:first-child{padding:11px 0;color:#444}
+.act .ici{border-radius:12px;padding:0}
+.champ{border:1px solid #b9bcc0;border-radius:6px;padding:8px 12px;margin:0 0 14px}
+.coche{margin:0 0 14px;padding-left:34px;position:relative}
+.coche::before{content:"✓";position:absolute;left:0;top:2px;width:22px;height:22px;background:#666;color:#fff;border-radius:4px;font:700 16px/22px Roboto;text-align:center}
+.fiche{display:flex;gap:14px;align-items:center;margin-bottom:18px}.fiche b{display:block;font-size:20px;font-weight:500;line-height:1.25}.fiche span{color:#0b57d0;font-size:16px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}.deux .vide{margin-top:8px}
+.l{padding:12px 6px;border-bottom:1px solid #e3e5e7;font-size:19px}.ici .l{border:0}
+.sw{display:flex;justify-content:space-between;align-items:center}
+.int{display:block;width:58px;height:32px;border-radius:16px;background:#b9bcc0;position:relative}.int::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff}
+.fic{display:flex;gap:12px;align-items:center;padding:6px}.fic b{font-size:17px;overflow-wrap:anywhere}
+.fic u{width:26px;height:34px;border:3px solid #555;border-radius:4px;flex:none}
+.ph{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:500}
+.av{display:block;width:44px;height:44px;border-radius:50%;background:#0b57d0}.av svg{width:44px;fill:#fff}
+.cpt{border:1px solid #ccc;border-radius:12px;padding:12px;margin-top:18px}
+.rang{display:flex;gap:12px;align-items:flex-start;margin-top:12px}.rang>b{width:32px;height:32px;margin-top:8px;background:#d93a00;color:#fff;border-radius:50%;text-align:center;line-height:32px;flex:none}
+.lig{display:block;background:#e9eef6;border-radius:12px;padding:12px 14px;font-weight:500;flex:1}
+.jeu{position:relative;background:#0b2a19}.jeu img{display:block;width:100%}
+.jeu em{display:table;position:relative;margin:6px auto 16px;font-style:normal}
+footer{max-width:480px;margin:0 auto;padding:18px 22px 30px;color:var(--mute);font-size:15px}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:var(--bg)}main{max-width:none}section{border:0;break-inside:avoid;break-after:page}section:last-child{break-after:auto}footer{display:none}}
+</style></head><body><main><section class="une"><img class="ic" src="img/icone.png" alt=""><p class="eq">Installation directe</p><h1>Installer le jeu sur Android</h1>
+<p class="t">Pour les moins de 15 ans. 8 petites étapes.</p>
+<ul><li>Fais-le <b>avec un parent</b>.</li><li>Lis ce guide <b>sur ton téléphone Android</b>.</li><li>Avec Family Link, un parent devra peut-être donner son accord.</li></ul></section><section id="e1"><p class="num"><b>1</b><span>Étape 1 sur 8</span></p><h2>Télécharge le jeu</h2><p class="t">Touche le bouton jaune et attends la fin du téléchargement. N'ouvre pas encore le fichier.</p><a class="btn" href="https://contactmaceconception-stack.github.io/ligue-test/app/DuelDesCrampons-1.9.167.apk">Télécharger le jeu</a><div class="tel" aria-hidden="true"><div class="ec"><h4>Téléchargements</h4><div class="fic"><u></u><div><b>DuelDesCrampons-1.9.167.apk</b><small>3,00 Mo</small></div></div></div></div></section><section id="e2"><p class="num"><b>2</b><span>Étape 2 sur 8</span></p><h2>Ouvre les réglages des applis</h2><p class="t">Va dans <b>Paramètres</b>, puis <b>Applications</b>. Descends tout en bas et touche <b>Accès spéciaux des applis</b>.</p><div class="tel" aria-hidden="true"><div class="ec"><div class="l">Applis par défaut</div><div class="l">Temps d'utilisation</div><div class="l">Applis inutilisées</div><span class="ici b"><div class=l>Accès spéciaux des applis</div><i>Touche ici</i></span></div></div></section><section id="e3"><p class="num"><b>3</b><span>Étape 3 sur 8</span></p><h2>Trouve ton navigateur</h2><p class="t">Touche <b>Installation d'applis inconnues</b>, puis le navigateur qui a téléchargé le jeu : <b>Chrome</b>, <b>Edge</b>…</p><div class="tel" aria-hidden="true"><div class="ec"><h4>Installation d'applis inconnues</h4><span class="ici b"><div class=l>Chrome<small>Non autorisé</small></div><i>Touche ici</i></span><div class="l">Drive<small>Non autorisé</small></div><div class="l">Edge<small>Non autorisé</small></div></div></div></section><section id="e4"><p class="num"><b>4</b><span>Étape 4 sur 8</span></p><h2>Autorise-le</h2><p class="t">Touche l'interrupteur <b>Autoriser</b>.</p><div class="tel" aria-hidden="true"><div class="ec"><h4>Chrome</h4><div class="l sw">Autoriser <span class="ici g"><span class=int></span><i>Touche ici</i></span></div></div></div><p class="ok"><b>C'est bon si</b> l'interrupteur a changé de couleur.</p></section><section id="e5"><p class="num"><b>5</b><span>Étape 5 sur 8</span></p><h2>Touche le fichier du jeu</h2><p class="t">Retourne dans ton navigateur et ouvre ses <b>Téléchargements</b> (dans son menu).</p><div class="tel" aria-hidden="true"><div class="ec"><h4>Téléchargements</h4><span class="ici b"><div class=fic><u></u><div><b>DuelDesCrampons-1.9.167.apk</b><small>3,00 Mo</small></div></div><i>Touche ici</i></span></div></div></section><section id="e6"><p class="num"><b>6</b><span>Étape 6 sur 8</span></p><h2>Installe, puis ouvre</h2><p class="t">Touche <b>Installer</b>. À la fin, touche <b>Ouvrir</b>.</p><div class="tel" aria-hidden="true"><div class="ec"><div class="ctr"><img class="ic" src="img/icone.png" alt=""><h4>Duel des Crampons</h4><p class="act"><span>Annuler</span><span class="ici "><span class=txt>Installer</span><i>Touche ici</i></span></p></div></div></div><p class="ok"><b>C'est bon si</b> le jeu s'ouvre. Touche alors « Touche pour entrer ».</p></section><section id="e7"><p class="num"><b>7</b><span>Étape 7 sur 8</span></p><h2>Écris ton adresse e-mail</h2><p class="t">Celle où tu as reçu notre message. Touche ensuite <b>Recevoir mon code</b>.</p><div class="tel jeu" aria-hidden="true"><img src="img/email.webp" alt=""><em>Touche ici</em></div></section><section id="e8"><p class="num"><b>8</b><span>Étape 8 sur 8</span></p><h2>Tape le code à 6 chiffres</h2><p class="t">Il arrive par e-mail. Touche ensuite <b>Me connecter</b>.</p><div class="tel jeu" aria-hidden="true"><img src="img/code.webp" alt=""><em>Touche ici</em></div><p class="ok"><b>C'est bon si</b> tu peux choisir ton pseudo. Pas d'e-mail ? Regarde dans les spams.</p></section><section class="une fin"><h1>Bravo, tu es dans le vestiaire !</h1><p class="t">Choisis ton pseudo, puis ton club.</p>
+<p class="note"><b>Une dernière chose :</b> retourne à l'étape 4 et éteins l'interrupteur <b>Autoriser</b>. Le jeu continuera de marcher et ton téléphone restera protégé.</p>
+<p class="t">Premier match : <b>mardi 29 décembre à 20 h 30</b>.</p>
+<p class="t">Bloqué ? Réponds à l'e-mail de Mathieu et dis-lui à quelle étape tu es arrêté.</p></section></main>
+<footer>Google Play est une marque de Google LLC. Les écrans sont redessinés : sur ton téléphone, les couleurs peuvent changer.</footer></body></html>
