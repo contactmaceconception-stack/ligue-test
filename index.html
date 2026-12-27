@@ -158,14 +158,15 @@ body.rejoindre .rej{display:block}body.rejoindre #f{display:none}
 <p id="rejIntro">La saison 1 de la Ligue Test est lancée et tu peux encore la rejoindre : un match chaque soir à 20&nbsp;h&nbsp;30, tu joues dès le soir où tu arrives.</p>
 <ol>
 <li><b>Installe le jeu</b>
-<p><strong>Android</strong> : rejoins d'abord le groupe des testeurs avec ton compte Google, puis installe le jeu sur le Play Store (même compte Google que ton téléphone).</p>
-<div class="btns"><a class="btn2" id="lGroupe" href="#" target="_blank" rel="noopener">1. Rejoindre le groupe des testeurs</a><a class="btn2" id="lPlay" href="https://play.google.com/apps/testing/fr.duelcrampons.app" target="_blank" rel="noopener">2. Installer depuis le Play Store</a></div>
+<p><strong>Android</strong> : 3 étapes, dans l'ordre, <strong>avec le même compte Google</strong> que ton téléphone.</p>
+<div class="btns"><a class="btn2" id="lGroupe" href="#" target="_blank" rel="noopener">1. Rejoindre le groupe des testeurs</a><a class="btn2" id="lTesteur" href="https://play.google.com/apps/testing/fr.duelcrampons.app" target="_blank" rel="noopener">2. Devenir testeur</a><a class="btn2" id="lPlay" href="https://play.google.com/store/apps/details?id=fr.duelcrampons.app" target="_blank" rel="noopener">3. Installer le jeu</a></div>
+<p style="font-size:13px;opacity:.85">Si « Application non disponible » s'affiche, touche ta photo en haut à droite pour vérifier le compte Google, puis réessaie un peu plus tard : Google met parfois quelques minutes à t'ajouter.</p>
 <p style="font-size:13px;opacity:.85">Le jeu ne se trouve pas en cherchant dans le Play Store : passe par ces boutons. Si le Play Store affiche « introuvable » ou une erreur, attends quelques minutes, vide son cache (Réglages › Applis › Google Play Store › Stockage › Vider le cache) et réessaie.</p>
 <p style="font-size:13px;opacity:.85">🧒 <strong>Moins de 15 ans ?</strong> Google ne te laisse pas rejoindre le groupe des testeurs. Télécharge le jeu ici : <a href="app/DuelDesCrampons-1.9.167.apk" download>Télécharger l'appli Android</a>. Avant de l'ouvrir, autorise ton navigateur : Paramètres du téléphone › Applications › Accès spéciaux › Installation d'applis inconnues › ton navigateur (Chrome, Edge…) › Autoriser. Puis, dans les Téléchargements du navigateur, touche le fichier › Installer. Avec Family Link, un parent devra peut-être donner son accord.</p>
 <p><strong>iPhone</strong> : ouvre le jeu dans Safari, puis Partager › « Sur l'écran d'accueil » : il s'installe comme une appli.</p>
 <div class="btns"><a class="btn2 ghost" href="jouer/">Jouer sur iPhone</a></div></li>
 <li><b>Connecte-toi</b><p>Avec ton adresse e-mail : tu reçois un code à 6 chiffres, puis tu choisis ton pseudo.</p></li>
-<li><b>Choisis ton club</b><p>Un ami t'a donné le code de son club (6 caractères, par exemple <span class="code">AB12CD</span>) ? Tape-le.</p><p>Pas de code ? Choisis un club dans la liste « Pas de code ? » : tu prends la place d'un joueur ordinateur et tu joues dès le prochain match.</p><p>Tu préfères créer ton équipe ? Reprends un club joué par l'ordinateur : tu en deviens le capitaine, tu lui donnes son nom et tu gardes ses points.</p><small>Tu démarres avec 150 ⚡ d'énergie et ◆ 20, comme tout le monde au départ.</small></li>
+<li><b>Choisis ton club</b><p>Un ami t'a donné le code de son club (6 caractères, par exemple <span style="white-space:nowrap"><span class="code">AB12CD</span>) ?</span> Tape-le.</p><p>Pas de code ? Choisis un club dans la liste « Pas de code ? » : tu prends la place d'un joueur ordinateur et tu joues dès le prochain match.</p><p>Tu préfères créer ton équipe ? Reprends un club joué par l'ordinateur : tu en deviens le capitaine, tu lui donnes son nom et tu gardes ses points.</p><small>Tu démarres avec 150 ⚡ d'énergie et ◆ 20, comme tout le monde au départ.</small></li>
 </ol>
 </section>
 </main>
@@ -293,7 +294,7 @@ if(ap||Date.now()>=REJ){
   document.body.classList.add('rejoindre');
   const tag=document.querySelector('.tag');if(tag)tag.textContent=Date.now()>=Date.parse('2026-12-29T20:30:00+01:00')?'Saison 1 en cours':'Inscriptions ouvertes';
   const c=document.querySelector('.cta');if(c){c.href='#rej';c.textContent='Je rejoins le championnat'}
-  const g=document.getElementById('lGroupe');if(GROUPE)g.href=GROUPE;else{g.remove();document.getElementById('lPlay').textContent='Installer depuis le Play Store'}
+  const g=document.getElementById('lGroupe');if(GROUPE)g.href=GROUPE;else{g.remove();document.getElementById('lTesteur').textContent='1. Devenir testeur';document.getElementById('lPlay').textContent='2. Installer le jeu'}
   if(Date.now()<Date.parse('2026-12-29T20:30:00+01:00'))document.getElementById('rejIntro').textContent='La saison 1 de la Ligue Test commence le mardi 29 décembre à 20 h 30 : installe le jeu dès maintenant pour rejoindre ton club, discuter dans le tchat et préparer le premier match.';
   const ft=document.querySelector('footer');if(ft)ft.textContent='On peut rejoindre la Ligue Test à tout moment de la saison. Tes données servent uniquement à organiser ce test et sont supprimées sur simple demande.';
 }
