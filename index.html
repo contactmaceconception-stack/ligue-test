@@ -74,7 +74,8 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 32px;ma
 @media(max-width:480px){.game{grid-template-columns:1fr}.phone{max-width:230px;margin:0 auto}}
 @media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}.card{min-height:200px}}
 @media(prefers-reduced-motion:no-preference){button,.cta{transition:transform .1s}button:active,.cta:active{transform:scale(.98)}}
-.rej{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;scroll-margin-top:12px}
+#f{display:none}
+.rej{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;scroll-margin-top:12px}
 body.rejoindre .rej{display:block}body.rejoindre #f{display:none}
 .rej ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:e}
 .rej li{counter-increment:e;position:relative;padding-left:44px}
@@ -84,6 +85,17 @@ body.rejoindre .rej{display:block}body.rejoindre #f{display:none}
 .btns{display:grid;gap:8px;margin:8px 0 2px}
 .btn2{display:block;text-align:center;text-decoration:none;font:700 16px/1.2 Roboto,Arial,sans-serif;padding:13px 12px;border-radius:10px;background:var(--gold);color:#1a1400}
 .btn2.ghost{background:var(--deep);color:var(--ink);border:1px solid var(--line)}
+.tel{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}.tel>input{position:absolute;opacity:0;pointer-events:none}
+.tel>label{display:block;padding:13px 12px;border-radius:10px;border:2px solid var(--line);background:var(--deep);color:var(--ink);font:700 16px/1.2 Roboto,Arial,sans-serif;text-align:center;cursor:pointer}
+.tel>input:checked+label{border-color:var(--gold);background:var(--gold);color:#1a1400}.tel>input:focus-visible+label{outline:2px solid #fff}
+.pan{display:none;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--deep)}
+#tA:checked~.pA,#tJ:checked~.pJ,#tI:checked~.pI{display:block}
+@media(min-width:560px){.tel{grid-template-columns:repeat(3,1fr)}.tel>.pan{grid-column:1/-1}}
+.rej ol.sub{list-style:none;counter-reset:s;display:grid;gap:12px;margin:8px 0;padding:0}
+.rej ol.sub>li{counter-increment:s;padding-left:34px;position:relative}
+.rej ol.sub>li::before{content:counter(s);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:transparent;border:2px solid var(--gold);color:var(--gold);font:700 13px/20px Roboto,Arial,sans-serif;text-align:center}
+.rej ol.sub>li span{display:block;font-size:14px;color:var(--ink);margin-top:4px}.rej ol.sub .btn2{margin:0}
+.rej .pn{font-size:14px}.rej details{margin-top:10px;font-size:13px}.rej summary{cursor:pointer;color:var(--gold);font-weight:700}.rej details p{font-size:13px;opacity:.9}
 .code{display:inline-block;font:700 15px monospace;letter-spacing:4px;background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 </style>
 </head>
@@ -163,13 +175,48 @@ body.rejoindre .rej{display:block}body.rejoindre #f{display:none}
 <p id="rejIntro">La saison 1 de la Ligue Test est lancée et tu peux encore la rejoindre : un match chaque soir à 20&nbsp;h&nbsp;30, tu joues dès le soir où tu arrives.</p>
 <ol>
 <li><b>Installe le jeu</b>
-<p><strong>Android</strong> : 3 étapes, dans l'ordre, <strong>avec le même compte Google</strong> que ton téléphone.</p>
-<div class="btns"><a class="btn2" id="lGroupe" href="#" target="_blank" rel="noopener">1. Rejoindre le groupe des testeurs</a><a class="btn2" id="lTesteur" href="https://play.google.com/apps/testing/fr.duelcrampons.app" target="_blank" rel="noopener">2. Devenir testeur</a><a class="btn2" id="lPlay" href="https://play.google.com/store/apps/details?id=fr.duelcrampons.app" target="_blank" rel="noopener">3. Installer le jeu</a></div>
-<p style="font-size:13px;opacity:.85">Si « Application non disponible » s'affiche, touche ta photo en haut à droite pour vérifier le compte Google, puis réessaie un peu plus tard : Google met parfois quelques minutes à t'ajouter.</p>
-<p style="font-size:13px;opacity:.85">Le jeu ne se trouve pas en cherchant dans le Play Store : passe par ces boutons. Si le Play Store affiche « introuvable » ou une erreur, attends quelques minutes, vide son cache (Réglages › Applis › Google Play Store › Stockage › Vider le cache) et réessaie.</p>
-<p style="font-size:13px;opacity:.85">🧒 <strong>Moins de 15 ans ?</strong> Google ne te laisse pas rejoindre le groupe des testeurs. Télécharge le jeu ici : <a href="app/DuelDesCrampons-1.9.167.apk" download>Télécharger l'appli Android</a>. Avant de l'ouvrir, autorise ton navigateur : Paramètres du téléphone › Applications › Accès spéciaux › Installation d'applis inconnues › ton navigateur (Chrome, Edge…) › Autoriser. Puis, dans les Téléchargements du navigateur, touche le fichier › Installer. Avec Family Link, un parent devra peut-être donner son accord.</p>
-<p><strong>iPhone</strong> : ouvre le jeu dans Safari, puis Partager › « Sur l'écran d'accueil » : il s'installe comme une appli.</p>
-<div class="btns"><a class="btn2 ghost" href="jouer/">Jouer sur iPhone</a></div></li>
+<p>Quel est ton téléphone ?</p>
+<div class="tel">
+<input type="radio" name="tel" id="tA" checked><label for="tA">🤖 Android</label>
+<input type="radio" name="tel" id="tJ"><label for="tJ">🧒 Android, moins de 15 ans</label>
+<input type="radio" name="tel" id="tI"><label for="tI">🍎 iPhone</label>
+<div class="pan pA">
+<p class="pn">Avec <strong>le même compte Google</strong> que ton téléphone, du début à la fin :</p>
+<ol class="sub">
+<li><a class="btn2" id="lGroupe" href="https://groups.google.com/g/testeurs-duel-des-crampons" target="_blank" rel="noopener">Rejoindre le groupe des testeurs</a><span>Touche « Rejoindre le groupe ».</span></li>
+<li><a class="btn2" id="lTesteur" href="https://play.google.com/apps/testing/fr.duelcrampons.app" target="_blank" rel="noopener">Devenir testeur</a><span>Touche le bouton bleu « Devenez testeur ».</span></li>
+<li><a class="btn2" id="lPlay" href="https://play.google.com/store/apps/details?id=fr.duelcrampons.app" target="_blank" rel="noopener">Installer le jeu</a><span>Attends quelques minutes si le Play Store ne le trouve pas encore.</span></li>
+</ol>
+<details><summary>Ça bloque ?</summary>
+<p>« Application non disponible » ou « introuvable » : touche ta photo en haut à droite et choisis le compte Google utilisé pour le groupe, puis réessaie quelques minutes plus tard.</p>
+<p>Toujours une erreur : vide le cache du Play Store (Réglages › Applis › Google Play Store › Stockage › Vider le cache) et réessaie.</p>
+<p>Le jeu ne se trouve pas en cherchant dans le Play Store : passe toujours par ces boutons.</p>
+</details>
+</div>
+<div class="pan pJ">
+<p class="pn">Google ne laisse pas les moins de 15 ans rejoindre le test : le jeu s'installe directement.</p>
+<ol class="sub">
+<li><a class="btn2" href="app/DuelDesCrampons-1.9.167.apk" download>Télécharger le jeu</a><span>Le fichier arrive dans les Téléchargements du navigateur.</span></li>
+<li><span>Autorise ton navigateur : Paramètres du téléphone › Applications › Accès spéciaux › Installation d'applis inconnues › ton navigateur (Chrome, Edge…) › Autoriser.</span></li>
+<li><span>Dans les Téléchargements du navigateur, touche le fichier › Installer.</span></li>
+</ol>
+<details><summary>Ça bloque ?</summary>
+<p>Avec Family Link, un parent doit peut-être donner son accord pour installer l'appli.</p>
+<p><a href="guide/team-jpii.html">Suis le guide en images</a>, étape par étape.</p>
+</details>
+</div>
+<div class="pan pI">
+<ol class="sub">
+<li><a class="btn2" href="jouer/">Ouvrir le jeu dans Safari</a><span>Avec Safari, pas un autre navigateur.</span></li>
+<li><span>Touche Partager (le carré avec la flèche), puis « Sur l'écran d'accueil ».</span></li>
+<li><span>Ouvre le jeu avec sa nouvelle icône sur l'écran d'accueil.</span></li>
+</ol>
+<details><summary>Ça bloque ?</summary>
+<p>Pas de « Sur l'écran d'accueil » : vérifie que la page est ouverte dans Safari, puis fais défiler le menu Partager.</p>
+<p>Connecte-toi depuis l'icône de l'écran d'accueil, pas depuis Safari : c'est là que le jeu garde ta connexion et peut t'envoyer des rappels.</p>
+</details>
+</div>
+</div></li>
 <li><b>Connecte-toi</b><p>Avec ton adresse e-mail : tu reçois un code à 6 chiffres, puis tu choisis ton pseudo.</p></li>
 <li><b>Choisis ton club</b><p>Un ami t'a donné le code de son club (6 caractères, par exemple <span style="white-space:nowrap"><span class="code">AB12CD</span>) ?</span> Tape-le.</p><p>Pas de code ? Choisis un club dans la liste « Pas de code ? » : tu prends la place d'un joueur ordinateur et tu joues dès le prochain match.</p><p>Tu préfères créer ton équipe ? Reprends un club joué par l'ordinateur : tu en deviens le capitaine, tu lui donnes son nom et tu gardes ses points.</p><small>Tu démarres avec 150 ⚡ d'énergie et ◆ 20, comme tout le monde au départ.</small></li>
 </ol>
@@ -299,7 +346,8 @@ if(ap||Date.now()>=REJ){
   document.body.classList.add('rejoindre');
   const tag=document.querySelector('.tag');if(tag)tag.textContent=Date.now()>=Date.parse('2026-12-29T20:30:00+01:00')?'Saison 1 en cours':'Inscriptions ouvertes';
   const c=document.querySelector('.cta');if(c){c.href='#rej';c.textContent='Je rejoins le championnat'}
-  const g=document.getElementById('lGroupe');if(GROUPE)g.href=GROUPE;else{g.remove();document.getElementById('lTesteur').textContent='1. Devenir testeur';document.getElementById('lPlay').textContent='2. Installer le jeu'}
+  try{if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.getElementById('tI').checked=true}catch(e){}
+  const g=document.getElementById('lGroupe');if(GROUPE)g.href=GROUPE;else{g.closest('li').remove()}
   if(Date.now()<Date.parse('2026-12-29T20:30:00+01:00'))document.getElementById('rejIntro').textContent='La saison 1 de la Ligue Test commence le mardi 29 décembre à 20 h 30 : installe le jeu dès maintenant pour rejoindre ton club, discuter dans le tchat et préparer le premier match.';
   const ft=document.querySelector('footer');if(ft)ft.textContent='On peut rejoindre la Ligue Test à tout moment de la saison. Tes données servent uniquement à organiser ce test et sont supprimées sur simple demande.';
 }
